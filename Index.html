@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo HÖST</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        h1 { text-align: center; color: #333; }
+        
+        /* Grid de Marcas/Productos */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; cursor: pointer; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; border-radius: 5px; margin-bottom: 10px; }
+        
+        .hidden { display: none; }
+        .back-btn { padding: 10px 20px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="main-title">Nuestras Marcas</h1>
+    
+    <div id="brands-view">
+        <div class="grid" id="brands-grid">
+            </div>
+    </div>
+
+    <div id="products-view" class="hidden">
+        <button class="back-btn" onclick="showBrands()">← Volver a Marcas</button>
+        <div class="grid" id="products-grid">
+            </div>
+    </div>
+</div>
+
+<script>
+    // Datos del catálogo (Tu amigo puede editar esto)
+    const catalogData = {
+        "Marca A": [
+            { name: "Producto 1", img: "https://via.placeholder.com/150" },
+            { name: "Producto 2", img: "https://via.placeholder.com/150" }
+        ],
+        "Marca B": [
+            { name: "Producto 3", img: "https://via.placeholder.com/150" }
+        ]
+    };
+
+    const brandsGrid = document.getElementById('brands-grid');
+    const productsGrid = document.getElementById('products-grid');
+    const brandsView = document.getElementById('brands-view');
+    const productsView = document.getElementById('products-view');
+    const mainTitle = document.getElementById('main-title');
+
+    function init() {
+        showBrands();
+    }
+
+    function showBrands() {
+        brandsView.classList.remove('hidden');
+        productsView.classList.add('hidden');
+        mainTitle.innerText = "Nuestras Marcas";
+        brandsGrid.innerHTML = "";
+        
+        Object.keys(catalogData).forEach(brand => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<h3>${brand}</h3>`;
+            card.onclick = () => showProducts(brand);
+            brandsGrid.appendChild(card);
+        });
+    }
+
+    function showProducts(brand) {
+        brandsView.classList.add('hidden');
+        productsView.classList.remove('hidden');
+        mainTitle.innerText = `Productos de ${brand}`;
+        productsGrid.innerHTML = "";
+
+        catalogData[brand].forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${product.img}" alt="${product.name}">
+                <h4>${product.name}</h4>
+            `;
+            productsGrid.appendChild(card);
+        });
+    }
+
+    init();
+</script>
+
+</body>
+</html>
